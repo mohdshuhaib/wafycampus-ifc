@@ -1,14 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Calendar, ArrowRight } from "lucide-react";
+import { Menu, X, Calendar, ArrowRight, ChevronDown } from "lucide-react";
+
+const ABOUT_DROPDOWN_ITEMS = [
+  { name: "Conference Overview", href: "#about", desc: "Theme, dates & venue" },
+  { name: "1. Background & Rationale", href: "#about-background", desc: "Maqāṣid al-Sharīʿah context" },
+  { name: "2. About the Conference", href: "#about-conference", desc: "Mission & global forum" },
+  { name: "3. Objectives", href: "#about-objectives", desc: "5 core academic goals" },
+  { name: "4. Sub-Themes", href: "#about-subthemes", desc: "7 research tracks" },
+  { name: "5. Expected Outcomes", href: "#about-outcomes", desc: "Publications & policy" },
+  { name: "6. Target Audience", href: "#about-audience", desc: "Who should participate" },
+];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(true);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setAboutDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const navLinks = [
-    { name: "About IFC", href: "#about" },
     { name: "Sharee'ah Dept", href: "#department" },
     { name: "Season 1 Highlights", href: "#videos" },
     { name: "Gallery", href: "#gallery" },
@@ -46,6 +68,57 @@ export default function Navbar() {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1 bg-[#043d2e] px-4 py-1.5 rounded-full border border-emerald-700/60">
+              {/* About IFC Dropdown */}
+              <div
+                ref={dropdownRef}
+                className="relative"
+                onMouseEnter={() => setAboutDropdownOpen(true)}
+                onMouseLeave={() => setAboutDropdownOpen(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setAboutDropdownOpen((prev) => !prev)}
+                  aria-expanded={aboutDropdownOpen}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-100 hover:text-white hover:bg-emerald-700/50 rounded-full transition-all duration-200"
+                >
+                  <span>About IFC</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      aboutDropdownOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {aboutDropdownOpen && (
+                  <div className="absolute left-0 top-full pt-2 w-72 z-50">
+                    <div className="rounded-2xl bg-white border border-slate-200 shadow-2xl p-2 text-slate-800">
+                      <div className="px-3 py-2 border-b border-slate-100 mb-1">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-[#047857]">
+                          2nd International Fiqh Conference
+                        </p>
+                      </div>
+                      <div className="flex flex-col gap-0.5">
+                        {ABOUT_DROPDOWN_ITEMS.map((item) => (
+                          <a
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setAboutDropdownOpen(false)}
+                            className="flex flex-col px-3 py-2 rounded-xl hover:bg-emerald-50 transition-colors group"
+                          >
+                            <span className="text-xs font-bold text-slate-900 group-hover:text-[#047857]">
+                              {item.name}
+                            </span>
+                            <span className="text-[11px] text-slate-500">
+                              {item.desc}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -84,12 +157,43 @@ export default function Navbar() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="fixed top-20 right-4 left-4 p-6 rounded-3xl bg-[#064e3b] border border-emerald-700 shadow-2xl flex flex-col gap-4 text-white">
+        <div className="fixed inset-0 z-40 lg:hidden bg-black/50 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
+          <div className="fixed top-20 right-4 left-4 p-6 rounded-3xl bg-[#064e3b] border border-emerald-700 shadow-2xl flex flex-col gap-3 text-white max-h-[82vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-emerald-700">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">Navigation</span>
               <span className="font-arabic text-sm text-emerald-100">حرم الوافي الجامعي</span>
             </div>
+
+            {/* Mobile Expandable About IFC Dropdown */}
+            <div className="border-b border-emerald-700/60 pb-2">
+              <button
+                type="button"
+                onClick={() => setMobileAboutOpen((prev) => !prev)}
+                className="w-full flex items-center justify-between py-2 text-base font-semibold text-white"
+              >
+                <span>About IFC</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-emerald-300 transition-transform duration-200 ${
+                    mobileAboutOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {mobileAboutOpen && (
+                <div className="pl-3 mt-1 mb-2 flex flex-col gap-1 border-l-2 border-emerald-500/50">
+                  {ABOUT_DROPDOWN_ITEMS.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-1.5 px-2.5 rounded-xl text-sm font-medium text-emerald-100 hover:text-white hover:bg-emerald-800/50 transition-colors"
+                    >
+                      {item.name}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {navLinks.map((link) => (
               <a
                 key={link.name}
