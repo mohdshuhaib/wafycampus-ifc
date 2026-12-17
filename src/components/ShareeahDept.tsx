@@ -26,7 +26,7 @@ export default function ShareeahDept() {
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-black text-[#1d1d1f] tracking-tight uppercase leading-tight">
-            Department of Sharee&apos;ah <br />
+            Department of Shari&apos;ah <br />
             <span className="font-arabic text-3xl sm:text-4xl text-[#047857] font-normal inline-block pt-2">
               كلية الشريعة الإسلامية
             </span>
@@ -81,7 +81,7 @@ export default function ShareeahDept() {
                   Duration &amp; Degree
                 </div>
                 <h3 className="text-2xl font-black text-slate-900 mb-3">
-                  2-Year Master of Sharee&apos;ah
+                  2-Year Master of Shari&apos;ah
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-6 font-normal">
                   Intensive postgraduate curriculum under the Coordination of Islamic Colleges (CIC), training erudite jurists capable of delivering research suited for the modern world.

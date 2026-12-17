@@ -18,13 +18,12 @@ import {
   Leaf,
   Handshake
 } from "lucide-react";
-import { CONFERENCE_INFO } from "@/data/conferenceData";
 
 const OBJECTIVES = [
   {
     num: "01",
     title: "Revitalize Maqāṣid-Based Ijtihād",
-    desc: "Explore methodological frameworks for applying Maqāṣid al-Sharīʿah to unprecedented legal, technological, and financial challenges.",
+    desc: "Explore methodological frameworks for applying Maqāṣid al-Shari'ah to unprecedented legal, technological, and financial challenges.",
     icon: Scale
   },
   {
@@ -36,7 +35,7 @@ const OBJECTIVES = [
   {
     num: "03",
     title: "Advance Ethical Finance & Social Justice",
-    desc: "Assess contemporary Sharīʿah screening standards in capital markets and highlight the transformative potential of Zakāh, Waqf, and Islamic social finance in achieving equitable wealth distribution.",
+    desc: "Assess contemporary Shari'ah screening standards in capital markets and highlight the transformative potential of Zakāh, Waqf, and Islamic social finance in achieving equitable wealth distribution.",
     icon: Building2
   },
   {
@@ -48,19 +47,19 @@ const OBJECTIVES = [
   {
     num: "05",
     title: "Foster Interdisciplinary Dialogue",
-    desc: "Encourage collaborative research between traditional Sharīʿah scholars and modern domain experts.",
+    desc: "Encourage collaborative research between traditional Shari'ah scholars and modern domain experts.",
     icon: Handshake
   }
 ];
 
 const SUB_THEMES = [
-  "Maqāṣid al-Sharīʿah and Contemporary Ijtihād",
-  "Artificial Intelligence and Digital Ethics in Light of Maqāṣid al-Sharīʿah",
-  "Maqāṣid-Based Evaluation of Contemporary Sharīʿah Screening Standards in Capital Markets",
+  "Maqāṣid al-Shari'ah and Contemporary Ijtihād",
+  "Artificial Intelligence and Digital Ethics in Light of Maqāṣid al-Shari'ah",
+  "Maqāṣid-Based Evaluation of Contemporary Shari'ah Screening Standards in Capital Markets",
   "Impact of Islamic Social Finance: The Role of Zakāh and Waqf",
-  "FinTech and Maqāṣid al-Sharīʿah",
-  "Achieving Equitable Wealth Distribution and Socioeconomic Justice through Maqāṣid al-Sharīʿah",
-  "Aligning Sustainable Development Goals (SDGs) with Maqāṣid al-Sharīʿah"
+  "FinTech and Maqāṣid al-Shari'ah",
+  "Achieving Equitable Wealth Distribution and Socioeconomic Justice through Maqāṣid al-Shari'ah",
+  "Aligning Sustainable Development Goals (SDGs) with Maqāṣid al-Shari'ah"
 ];
 
 const EXPECTED_OUTCOMES = [
@@ -120,7 +119,7 @@ export default function AboutIFC() {
               Conference Theme
             </span>
             <p className="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
-              Application of Maqāṣid al-Sharīʿah in Technology, Finance, and Sustainable Development
+              Application of Maqāṣid al-Shari&apos;ah in Technology, Finance, and Sustainable Development
             </p>
           </div>
 
@@ -163,7 +162,7 @@ export default function AboutIFC() {
                   Organized By
                 </div>
                 <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
-                  Department of Sharīʿah &amp; Wafy Campus
+                  Department of Shari&apos;ah &amp; Wafy Campus
                 </div>
               </div>
             </div>
@@ -215,10 +214,10 @@ export default function AboutIFC() {
             {/* Academic Narrative */}
             <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
               <p>
-                The twenty-first century is characterized by unprecedented advancements in digital technologies, complex financial architectures, and pressing global sustainability challenges. While artificial intelligence, financial technology (FinTech), and global capital markets are reshaping human interaction and economic governance, they also raise critical ethical, legal, and socio-economic questions. Within Islamic jurisprudence (Fiqh), addressing these rapidly evolving realities requires moving beyond rigid, literalist interpretations toward a dynamic, purpose-driven methodology anchored in <strong className="text-slate-900">Maqāṣid al-Sharīʿah</strong> (the higher objectives of Islamic law).
+                The twenty-first century is characterized by unprecedented advancements in digital technologies, complex financial architectures, and pressing global sustainability challenges. While artificial intelligence, financial technology (FinTech), and global capital markets are reshaping human interaction and economic governance, they also raise critical ethical, legal, and socio-economic questions. Within Islamic jurisprudence (Fiqh), addressing these rapidly evolving realities requires moving beyond rigid, literalist interpretations toward a dynamic, purpose-driven methodology anchored in <strong className="text-slate-900">Maqāṣid al-Shari&apos;ah</strong> (the higher objectives of Islamic law).
               </p>
               <p>
-                Historically, Maqāṣid al-Sharīʿah has served as the philosophical and ethical compass of Islamic legal thought, prioritizing the preservation of faith, life, intellect, lineage, and wealth while promoting public welfare (Maṣlaḥah) and preventing harm (Mafsadah). Today, applying this framework to emerging domains—such as algorithmic ethics, digital finance, Islamic social finance, and the United Nations Sustainable Development Goals (SDGs)—is essential for crafting holistic, ethical, and human-centric solutions for contemporary society.
+                Historically, Maqāṣid al-Shari&apos;ah has served as the philosophical and ethical compass of Islamic legal thought, prioritizing the preservation of faith, life, intellect, lineage, and wealth while promoting public welfare (Maṣlaḥah) and preventing harm (Mafsadah). Today, applying this framework to emerging domains—such as algorithmic ethics, digital finance, Islamic social finance, and the United Nations Sustainable Development Goals (SDGs)—is essential for crafting holistic, ethical, and human-centric solutions for contemporary society.
               </p>
             </div>
 
@@ -279,7 +278,7 @@ export default function AboutIFC() {
           </div>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-            Building on the academic momentum of its inaugural edition, the <strong className="text-slate-900">Department of Sharīʿah</strong> in collaboration with the <strong className="text-slate-900">Wafy Campus Students’ Union</strong> at Wafy Campus, Kalikavu, is organizing the <strong className="text-slate-900">2nd International Fiqh Conference</strong> on <strong className="text-slate-900">January 29–30, 2027</strong>. The conference aims to bridge classical Islamic legal scholarship with contemporary interdisciplinary research in technology, economics, and sustainability. It seeks to provide a global intellectual forum for jurists, economists, technologists, academicians, and young researchers to deliberate on how Maqāṣid al-Sharīʿah can guide ethical innovation and inclusive development.
+            Building on the academic momentum of its inaugural edition, the <strong className="text-slate-900">Department of Shari&apos;ah</strong> in collaboration with the <strong className="text-slate-900">Wafy Campus Students’ Union</strong> at Wafy Campus, Kalikavu, is organizing the <strong className="text-slate-900">2nd International Fiqh Conference</strong> on <strong className="text-slate-900">January 29–30, 2027</strong>. The conference aims to bridge classical Islamic legal scholarship with contemporary interdisciplinary research in technology, economics, and sustainability. It seeks to provide a global intellectual forum for jurists, economists, technologists, academicians, and young researchers to deliberate on how Maqāṣid al-Shari&apos;ah can guide ethical innovation and inclusive development.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -288,7 +287,7 @@ export default function AboutIFC() {
                 Collaborative Hosts
               </div>
               <p className="text-sm text-slate-700 font-medium">
-                Department of Sharīʿah &amp; Wafy Campus Students’ Union, Kalikavu.
+                Department of Shari&apos;ah &amp; Wafy Campus Students’ Union, Kalikavu.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/70">
@@ -497,22 +496,6 @@ export default function AboutIFC() {
               Open to scholars and students from <strong className="text-slate-900">traditional Islamic institutions</strong> and <strong className="text-slate-900">modern universities worldwide</strong>.
             </div>
           </div>
-        </div>
-
-        {/* ============================================================ */}
-        {/* STATS BAR */}
-        {/* ============================================================ */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-[0_4px_25px_-4px_rgba(0,0,0,0.04)]">
-          {CONFERENCE_INFO.stats.map((stat, idx) => (
-            <div key={idx} className="text-center p-4">
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#047857] tracking-tight">
-                {stat.value}
-              </div>
-              <div className="text-xs sm:text-sm font-semibold text-slate-500 mt-1 uppercase tracking-wider">
-                {stat.label}
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

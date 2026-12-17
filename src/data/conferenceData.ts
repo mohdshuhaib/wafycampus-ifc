@@ -42,14 +42,14 @@ export const CONFERENCE_INFO = {
   edition: "2ND EDITION",
   arabicFaculty: "كلية الشريعة الإسلامية",
   college: "Wafy Campus, Kalikavu",
-  department: "Department of Sharīʿah",
+  department: "Department of Shari'ah",
   parentOrg: "Coordination of Islamic Colleges (CIC)",
-  themeSeason2: "Application of Maqāṣid al-Sharīʿah in Technology, Finance, and Sustainable Development",
+  themeSeason2: "Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development",
   themeSeason1: "Islamic Finance Principles: Strength & Opportunities for India's Ethical Growth",
   dates: "January 29–30, 2027",
   time: "2-Day International Academic Conference",
   venue: "Wafy Campus, Kalikavu, Kerala, India",
-  organizedBy: "Department of Sharīʿah & Wafy Campus (in collaboration with Wafy Campus Students’ Union)",
+  organizedBy: "Department of Shari'ah & Wafy Campus (in collaboration with Wafy Campus Students’ Union)",
   chiefGuest: {
     name: "Usthad Abdul Hakeem Faizy Adrissery",
     designation: "General Secretary, Coordination of Islamic Colleges (CIC)",
@@ -71,7 +71,7 @@ export const SHAREEAH_DEPT_INFO = {
   title: "Faculty of Islamic Jurisprudence (كلية الشريعة الإسلامية)",
   duration: "2-Year Advanced Postgraduate Program",
   description:
-    "The Department of Sharee'a at Wafy Campus kalikavu represents the pinnacle of classical Islamic jurisprudence seamlessly integrated with modern legal, commercial, and financial sciences. Spread across two rigorous years of postgraduate research, the department offers specialized streams in Usrah (Family Jurisprudence) and Muamalah (Commercial Law & Islamic Finance).",
+    "The Department of Shari'ah at Wafy Campus kalikavu represents the pinnacle of classical Islamic jurisprudence seamlessly integrated with modern legal, commercial, and financial sciences. Spread across two rigorous years of postgraduate research, the department offers specialized streams in Usrah (Family Jurisprudence) and Muamalah (Commercial Law & Islamic Finance).",
   specializations: [
     {
       id: "usrah",
@@ -268,10 +268,10 @@ export const GALLERY_IMAGES: GalleryItem[] = [
   },
   {
     id: "gal-5",
-    title: "Wafy Campus Kalikavu Sharee'a Department Delegation",
+    title: "Wafy Campus Kalikavu Shari'ah Department Delegation",
     category: "Campus Life",
     imageUrl: "/img5.png",
-    caption: "The student organizing committee of the Sharee'a Department who orchestrated the success of Season 1.",
+    caption: "The student organizing committee of the Shari'ah Department who orchestrated the success of Season 1.",
     featured: true
   },
   {

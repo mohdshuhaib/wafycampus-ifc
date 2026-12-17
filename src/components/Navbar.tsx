@@ -2,11 +2,12 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Calendar, ArrowRight, ChevronDown } from "lucide-react";
 
 const ABOUT_DROPDOWN_ITEMS = [
   { name: "Conference Overview", href: "#about", desc: "Theme, dates & venue" },
-  { name: "1. Background & Rationale", href: "#about-background", desc: "Maqāṣid al-Sharīʿah context" },
+  { name: "1. Background & Rationale", href: "#about-background", desc: "Maqāṣid al-Shari'ah context" },
   { name: "2. About the Conference", href: "#about-conference", desc: "Mission & global forum" },
   { name: "3. Objectives", href: "#about-objectives", desc: "5 core academic goals" },
   { name: "4. Sub-Themes", href: "#about-subthemes", desc: "7 research tracks" },
@@ -31,7 +32,7 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Sharee'ah Dept", href: "#department" },
+    { name: "Shari'ah Dept", href: "#department" },
     { name: "Season 1 Highlights", href: "#videos" },
     { name: "Gallery", href: "#gallery" },
     { name: "Research Papers", href: "#papers" },
@@ -44,9 +45,15 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             {/* Logo and Brand */}
             <Link href="/" className="group flex items-center gap-3">
-              <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-white text-[#064e3b] shadow-md transition-transform duration-300 group-hover:scale-105">
-                <span className="text-base font-black tracking-tighter">IFC</span>
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#10b981] rounded-full animate-ping opacity-75"></span>
+              <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-white p-1 shadow-md transition-transform duration-300 group-hover:scale-105 overflow-hidden shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="IFC Logo"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-contain"
+                  priority
+                />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">

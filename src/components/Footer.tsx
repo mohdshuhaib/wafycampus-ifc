@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   MapPin,
   Mail,
@@ -19,8 +20,14 @@ export default function Footer() {
           {/* Column 1: Brand & Arabic Identity */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white text-[#064e3b] font-black text-2xl shadow-lg">
-                IFC
+              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white p-1.5 shadow-lg overflow-hidden shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="IFC Logo"
+                  width={40}
+                  height={40}
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <span className="text-xl font-black text-white tracking-wide block">
@@ -67,7 +74,7 @@ export default function Footer() {
               <li>
                 <a href="#department" className="hover:text-white transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-emerald-300" />
-                  <span>Sharee&apos;ah Dept (Usrah &amp; Muamalah)</span>
+                  <span>Shari&apos;ah Dept (Usrah &amp; Muamalah)</span>
                 </a>
               </li>
               <li>
@@ -144,7 +151,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Accreditation */}
         <div className="pt-8 border-t border-emerald-700/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/90">
           <div>
-            © 2026 Department of Sharee&apos;ah, Wafy Campus kalikavu. All Rights Reserved.
+            © 2026 Department of Shari&apos;ah, Wafy Campus kalikavu. All Rights Reserved.
           </div>
           <div className="flex items-center gap-3">
             <span className="px-2.5 py-0.5 rounded-full bg-[#043d2e] border border-emerald-700 text-[10px] font-mono text-emerald-200">

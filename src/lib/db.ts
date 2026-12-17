@@ -170,10 +170,10 @@ const DEFAULT_GALLERY: GalleryData[] = [
   },
   {
     id: "gal-5",
-    title: "Wafy Campus Kalikavu Sharee'ah Delegation",
+    title: "Wafy Campus Kalikavu Shari'ah Delegation",
     category: "Campus Life",
     driveUrl: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
-    caption: "Student committee of the Sharee'ah Department organizing the event.",
+    caption: "Student committee of the Shari'ah Department organizing the event.",
     featured: true
   }
 ];

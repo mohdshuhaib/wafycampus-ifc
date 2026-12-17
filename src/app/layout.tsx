@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -12,26 +12,60 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#064e3b",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://wafycampus-ifc.vercel.app"),
-  title: "IFC Season 2 | International Fiqh Conference - Wafy Campus Kalikavu",
+  title: "2nd International Fiqh Conference | Wafy Campus Kalikavu",
   description:
-    "Official portal of the International Fiqh Conference (IFC) Season 2 organized by the Department of Sharee'a, Wafy Campus kalikavu under CIC. Theme: Islamic Finance Principles: Strength & Opportunities for India's Ethical Growth.",
+    "Official portal of the 2nd International Fiqh Conference organized by the Department of Shari'ah, Wafy Campus, Kalikavu, Kerala, India (January 29–30, 2027). Theme: Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development.",
   keywords: [
     "International Fiqh Conference",
+    "2nd International Fiqh Conference",
     "IFC Season 2",
     "Wafy Campus Kalikavu",
-    "Department of Shareea",
+    "Department of Shari'ah",
+    "Maqasid al-Shari'ah",
     "Usrah",
     "Muamalah",
-    "Islamic Finance India",
+    "Islamic Finance",
     "CIC Wafy"
   ],
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon1.png", type: "image/png" },
+      { url: "/web-app-manifest-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/web-app-manifest-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-icon.png", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+  },
   openGraph: {
-    title: "IFC Season 2 | International Fiqh Conference",
+    title: "2nd International Fiqh Conference | Wafy Campus Kalikavu",
     description:
-      "Islamic Finance Principles: Strength & Opportunities for India's Ethical Growth - Wafy Campus kalikavu"
-  }
+      "Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development — January 29–30, 2027 at Wafy Campus, Kalikavu, Kerala, India.",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "International Fiqh Conference - Wafy Campus Kalikavu Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "2nd International Fiqh Conference | Wafy Campus Kalikavu",
+    description:
+      "Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development — January 29–30, 2027.",
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({
