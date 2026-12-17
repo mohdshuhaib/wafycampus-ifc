@@ -16,7 +16,10 @@ import {
   Cpu,
   Scale,
   Leaf,
-  Handshake
+  Handshake,
+  FileText,
+  Mail,
+  Clock
 } from "lucide-react";
 
 const OBJECTIVES = [
@@ -53,13 +56,28 @@ const OBJECTIVES = [
 ];
 
 const SUB_THEMES = [
-  "Maqāṣid al-Shari'ah and Contemporary Ijtihād",
-  "Artificial Intelligence and Digital Ethics in Light of Maqāṣid al-Shari'ah",
-  "Maqāṣid-Based Evaluation of Contemporary Shari'ah Screening Standards in Capital Markets",
-  "Impact of Islamic Social Finance: The Role of Zakāh and Waqf",
-  "FinTech and Maqāṣid al-Shari'ah",
-  "Achieving Equitable Wealth Distribution and Socioeconomic Justice through Maqāṣid al-Shari'ah",
-  "Aligning Sustainable Development Goals (SDGs) with Maqāṣid al-Shari'ah"
+  "Maqāṣid al-Shari'ah and Contemporary Ijtihad.",
+  "Maqāṣid Framework for AI and Digital Ethics.",
+  "Maqāṣid-driven Islamic Fintech and Digital Assets.",
+  "Sustainable Development Goals (SDGs) with Maqāṣid al-Shari'ah.",
+  "Maqāṣid of Islamic Social Finance Tools and Its Prospects and Challenges in India.",
+  "Achieving Equitable Wealth Distribution and Socio-economic Justice through Maqāṣid al-Shari'ah.",
+  "Maqāṣid-Based Evaluation of Contemporary Shariah Screening Standards in Capital Markets."
+];
+
+const SUBMISSION_GUIDELINES = [
+  "Papers may be submitted in English or Malayalam.",
+  "Abstracts should be between 250–300 words.",
+  "Presentations will be held in Hybrid Mode.",
+  "Best Paper Awards will be presented with cash prizes.",
+  "Submissions on other topics related to the conference theme are also welcomed."
+];
+
+const IMPORTANT_DATES = [
+  { date: "December 30, 2026", label: "Abstract Submission" },
+  { date: "January 03, 2027", label: "Notification of Acceptance" },
+  { date: "January 25, 2027", label: "Full Paper Submission" },
+  { date: "January 31, 2027", label: "Paper Presentation" }
 ];
 
 const EXPECTED_OUTCOMES = [
@@ -176,7 +194,8 @@ export default function AboutIFC() {
               { label: "3. Objectives", href: "#about-objectives" },
               { label: "4. Sub-Themes (7)", href: "#about-subthemes" },
               { label: "5. Expected Outcomes", href: "#about-outcomes" },
-              { label: "6. Target Audience", href: "#about-audience" }
+              { label: "6. Target Audience", href: "#about-audience" },
+              { label: "Call for Papers", href: "#about-call-for-papers" }
             ].map((pill) => (
               <a
                 key={pill.href}
@@ -494,6 +513,99 @@ export default function AboutIFC() {
 
             <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 text-xs sm:text-sm text-slate-600 font-medium">
               Open to scholars and students from <strong className="text-slate-900">traditional Islamic institutions</strong> and <strong className="text-slate-900">modern universities worldwide</strong>.
+            </div>
+          </div>
+        </div>
+
+        {/* ============================================================ */}
+        {/* CALL FOR PAPERS: SUBMISSION GUIDELINES & IMPORTANT DATES */}
+        {/* ============================================================ */}
+        <div
+          id="about-call-for-papers"
+          className="scroll-mt-24 p-6 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-100">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#047857] shrink-0">
+                <FileText className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="text-[11px] font-black uppercase tracking-widest text-[#047857]">
+                  2nd International Fiqh Conference
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  Call for Papers
+                </h3>
+              </div>
+            </div>
+
+            <a
+              href="mailto:shariaconference@gmail.com"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors self-start sm:self-auto"
+            >
+              <Mail className="w-4 h-4" />
+              <span>shariaconference@gmail.com</span>
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Submission Guidelines */}
+            <div className="lg:col-span-7 space-y-4">
+              <h4 className="text-xs font-black uppercase tracking-widest text-[#047857]">
+                Submission Guidelines
+              </h4>
+              <div className="space-y-3">
+                {SUBMISSION_GUIDELINES.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-3 p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
+                    <span className="text-sm sm:text-base text-slate-700 font-medium">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+                <div className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                  <Mail className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
+                  <span className="text-sm sm:text-base text-slate-800 font-semibold">
+                    Send your abstract and full paper to:{" "}
+                    <a
+                      href="mailto:shariaconference@gmail.com"
+                      className="text-[#047857] underline hover:text-[#064e3b]"
+                    >
+                      shariaconference@gmail.com
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Important Dates */}
+            <div className="lg:col-span-5 space-y-4">
+              <h4 className="text-xs font-black uppercase tracking-widest text-[#047857]">
+                Important Dates
+              </h4>
+              <div className="space-y-3">
+                {IMPORTANT_DATES.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#047857] shrink-0 shadow-xs">
+                      <Clock className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-black uppercase tracking-wider text-[#047857]">
+                        {item.date}
+                      </div>
+                      <div className="text-sm sm:text-base font-bold text-slate-900">
+                        {item.label}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

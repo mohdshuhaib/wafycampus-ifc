@@ -13,6 +13,7 @@ const ABOUT_DROPDOWN_ITEMS = [
   { name: "4. Sub-Themes", href: "#about-subthemes", desc: "7 research tracks" },
   { name: "5. Expected Outcomes", href: "#about-outcomes", desc: "Publications & policy" },
   { name: "6. Target Audience", href: "#about-audience", desc: "Who should participate" },
+  { name: "Call for Papers", href: "#about-call-for-papers", desc: "Guidelines & important dates" },
 ];
 
 export default function Navbar() {
