@@ -28,8 +28,8 @@ export const metadata: Metadata = {
     "Wafy Campus Kalikavu",
     "Department of Shari'ah",
     "Maqasid al-Shari'ah",
-    "Usrah",
-    "Muamalah",
+    "Usra",
+    "Muamala",
     "Islamic Finance",
     "CIC Wafy"
   ],

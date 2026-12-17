@@ -45,8 +45,8 @@ export default function ShareeahDept() {
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
           {[
             { id: "overview", label: "Program Overview", icon: Layers },
-            { id: "usrah", label: "Dept. of Usrah (Family Law)", icon: Scale },
-            { id: "muamalah", label: "Dept. of Muamalah (Finance)", icon: Building2 },
+            { id: "usrah", label: "Dept. of Usra (Family Law)", icon: Scale },
+            { id: "muamalah", label: "Dept. of Muamala (Finance)", icon: Building2 },
             { id: "classes", label: "4 Academic Classes (USR & MUL)", icon: Users2 }
           ].map((tab) => {
             const Icon = tab.icon;
@@ -104,10 +104,10 @@ export default function ShareeahDept() {
                   Specialized Wings
                 </div>
                 <h3 className="text-2xl font-black text-slate-900 mb-3">
-                  Usrah &amp; Muamalah
+                  Usra &amp; Muamala
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-6 font-normal">
-                  Students choose between <strong>Usrah</strong> (Personal and Family Jurisprudence) and <strong>Muamalah</strong> (Commercial Jurisprudence and Islamic Banking), ensuring focused mastery.
+                  Students choose between <strong>Usra</strong> (Personal and Family Jurisprudence) and <strong>Muamala</strong> (Commercial Jurisprudence and Islamic Banking), ensuring focused mastery.
                 </p>
               </div>
               <div className="pt-4 border-t border-slate-200">
@@ -148,13 +148,13 @@ export default function ShareeahDept() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-block px-3 py-1 rounded-md bg-emerald-100 text-[#047857] text-xs font-black uppercase tracking-widest">
-                  Department of Usrah • قسم الأحوال الشخصية
+                  Department of Usra • قسم الأحوال الشخصية
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                   Family Jurisprudence &amp; Contemporary Matrimonial Law
                 </h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  The Usrah wing delves deeply into the Islamic family unit, matrimonial rights, divorce protocols, custody dispute mediation, and complex inheritance (Mawaarith) algorithms. Scholars are equipped with both classical texts and modern court dispute arbitration practices.
+                  The Usra wing delves deeply into the Islamic family unit, matrimonial rights, divorce protocols, custody dispute mediation, and complex inheritance (Mawaarith) algorithms. Scholars are equipped with both classical texts and modern court dispute arbitration practices.
                 </p>
 
                 <div className="pt-2">
@@ -203,13 +203,13 @@ export default function ShareeahDept() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-block px-3 py-1 rounded-md bg-emerald-100 text-[#047857] text-xs font-black uppercase tracking-widest">
-                  Department of Muamalah • قسم المعاملات المالية
+                  Department of Muamala • قسم المعاملات المالية
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                   Commercial Jurisprudence, Contracts &amp; Islamic Finance
                 </h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  The Muamalah wing prepares scholars to tackle modern economic systems, non-interest banking frameworks, FinTech applications, cryptocurrency compliance, and structured ethical investments. It is the driving force behind the theme of IFC Season 2.
+                  The Muamala wing prepares scholars to tackle modern economic systems, non-interest banking frameworks, FinTech applications, cryptocurrency compliance, and structured ethical investments. It is the driving force behind the theme of IFC Season 2.
                 </p>
 
                 <div className="pt-2">

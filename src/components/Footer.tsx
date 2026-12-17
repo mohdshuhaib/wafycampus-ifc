@@ -44,7 +44,7 @@ export default function Footer() {
                 كلية الشريعة الإسلامية - حرم الوافي الجامعي
               </div>
               <p className="text-xs text-emerald-100/80 leading-relaxed font-normal">
-                Faculty of Islamic Jurisprudence under the Coordination of Islamic Colleges (CIC), nurturing scholarly leadership in contemporary Muslim Personal Law (Usrah) and Commercial Jurisprudence (Muamalah).
+                Faculty of Islamic Jurisprudence under the Coordination of Islamic Colleges (CIC), nurturing scholarly leadership in contemporary Muslim Personal Law (Usra) and Commercial Jurisprudence (Muamala).
               </p>
             </div>
 
@@ -74,7 +74,7 @@ export default function Footer() {
               <li>
                 <a href="#department" className="hover:text-white transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-emerald-300" />
-                  <span>Shari&apos;ah Dept (Usrah &amp; Muamalah)</span>
+                  <span>Shari&apos;ah Dept (Usra &amp; Muamala)</span>
                 </a>
               </li>
               <li>

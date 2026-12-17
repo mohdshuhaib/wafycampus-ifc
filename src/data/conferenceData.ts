@@ -71,15 +71,15 @@ export const SHAREEAH_DEPT_INFO = {
   title: "Faculty of Islamic Jurisprudence (كلية الشريعة الإسلامية)",
   duration: "2-Year Advanced Postgraduate Program",
   description:
-    "The Department of Shari'ah at Wafy Campus kalikavu represents the pinnacle of classical Islamic jurisprudence seamlessly integrated with modern legal, commercial, and financial sciences. Spread across two rigorous years of postgraduate research, the department offers specialized streams in Usrah (Family Jurisprudence) and Muamalah (Commercial Law & Islamic Finance).",
+    "The Department of Shari'ah at Wafy Campus kalikavu represents the pinnacle of classical Islamic jurisprudence seamlessly integrated with modern legal, commercial, and financial sciences. Spread across two rigorous years of postgraduate research, the department offers specialized streams in Usra (Family Jurisprudence) and Muamala (Commercial Law & Islamic Finance).",
   specializations: [
     {
       id: "usrah",
-      name: "Department of Usrah (الأحوال الشخصية)",
+      name: "Department of Usra (الأحوال الشخصية)",
       title: "Family Jurisprudence & Contemporary Personal Law",
       description:
         "Specialized study of matrimonial laws, inheritance (Mawaarith), custody, dispute mediation, and contemporary legal challenges facing the modern Muslim family.",
-      classes: ["USR 1 (Usrah First Year)", "USR 2 (Usrah Second Year)"],
+      classes: ["USR 1 (Usra First Year)", "USR 2 (Usra Second Year)"],
       focusAreas: [
         "Classical & Codified Muslim Personal Law",
         "Inheritance Computation & Complex Mawaarith",
@@ -89,11 +89,11 @@ export const SHAREEAH_DEPT_INFO = {
     },
     {
       id: "muamalah",
-      name: "Department of Muamalah (المعاملات المالية)",
+      name: "Department of Muamala (المعاملات المالية)",
       title: "Commercial Jurisprudence, Contracts & Islamic Finance",
       description:
         "In-depth research into Islamic commercial transactions, modern banking principles, FinTech compliance, digital assets, Sukuk, and ethical wealth generation.",
-      classes: ["MUL 1 (Muamalah First Year)", "MUL 2 (Muamalah Second Year)"],
+      classes: ["MUL 1 (Muamala First Year)", "MUL 2 (Muamala Second Year)"],
       focusAreas: [
         "Contemporary Islamic Banking & Microfinance",
         "Smart Contracts, Blockchain & Digital Assets under Fiqh",
@@ -105,28 +105,28 @@ export const SHAREEAH_DEPT_INFO = {
   classesOverview: [
     {
       code: "USR 1",
-      name: "Usrah First Year",
+      name: "Usra First Year",
       year: "Postgraduate Year 1",
       strength: "28 Scholars",
       coreTheme: "Foundations of Personal Status Jurisprudence"
     },
     {
       code: "MUL 1",
-      name: "Muamalah First Year",
+      name: "Muamala First Year",
       year: "Postgraduate Year 1",
       strength: "32 Scholars",
       coreTheme: "Foundations of Islamic Commercial Law"
     },
     {
       code: "USR 2",
-      name: "Usrah Second Year",
+      name: "Usra Second Year",
       year: "Postgraduate Year 2",
       strength: "26 Scholars",
       coreTheme: "Advanced Family Arbitration & Thesis Defense"
     },
     {
       code: "MUL 2",
-      name: "Muamalah Second Year",
+      name: "Muamala Second Year",
       year: "Postgraduate Year 2",
       strength: "30 Scholars",
       coreTheme: "Applied Islamic Finance & Contemporary Legal Rulings"

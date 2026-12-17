@@ -45,7 +45,7 @@ export default function ResearchPapers() {
                 <span className="text-[#047857]">Juridical Compendiums</span>
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl font-normal">
-                Scholarly contributions presented by the faculty and researchers of Usrah and Muamalah departments, advancing applied Islamic jurisprudence in contemporary society.
+                Scholarly contributions presented by the faculty and researchers of Usra and Muamala departments, advancing applied Islamic jurisprudence in contemporary society.
               </p>
             </div>
 
@@ -138,7 +138,7 @@ export default function ResearchPapers() {
                 Research Papers Coming Soon
               </h3>
               <p className="text-sm text-slate-500">
-                Official research papers from Usrah &amp; Muamalah departments will appear here once added in the admin panel.
+                Official research papers from Usra &amp; Muamala departments will appear here once added in the admin panel.
               </p>
             </div>
           )}

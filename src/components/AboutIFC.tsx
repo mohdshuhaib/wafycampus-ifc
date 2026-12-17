@@ -540,11 +540,11 @@ export default function AboutIFC() {
             </div>
 
             <a
-              href="mailto:shariaconference@gmail.com"
+              href="mailto:ifcwafycampus@gmail.com"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors self-start sm:self-auto"
             >
               <Mail className="w-4 h-4" />
-              <span>shariaconference@gmail.com</span>
+              <span>ifcwafycampus@gmail.com</span>
             </a>
           </div>
 
@@ -571,10 +571,10 @@ export default function AboutIFC() {
                   <span className="text-sm sm:text-base text-slate-800 font-semibold">
                     Send your abstract and full paper to:{" "}
                     <a
-                      href="mailto:shariaconference@gmail.com"
+                      href="mailto:ifcwafycampus@gmail.com"
                       className="text-[#047857] underline hover:text-[#064e3b]"
                     >
-                      shariaconference@gmail.com
+                      ifcwafycampus@gmail.com
                     </a>
                   </span>
                 </div>

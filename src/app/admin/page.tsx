@@ -65,7 +65,7 @@ export default function AdminPage() {
     arabicTitle: "",
     author: "",
     authorRole: "Faculty of Islamic Jurisprudence",
-    department: "Muamalah",
+    department: "Muamala",
     year: "2026",
     driveUrl: "",
     pages: 20,
@@ -274,7 +274,7 @@ export default function AdminPage() {
           arabicTitle: "",
           author: "",
           authorRole: "Faculty of Islamic Jurisprudence",
-          department: "Muamalah",
+          department: "Muamala",
           year: "2026",
           driveUrl: "",
           pages: 20,
@@ -950,7 +950,7 @@ export default function AdminPage() {
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Scholars of MUL 2 (Muamalah Department)"
+                        placeholder="e.g. Scholars of MUL 2 (Muamala Department)"
                         value={newPaper.author}
                         onChange={(e) => setNewPaper({ ...newPaper, author: e.target.value })}
                         className="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#064e3b]"
@@ -967,8 +967,8 @@ export default function AdminPage() {
                           onChange={(e) => setNewPaper({ ...newPaper, department: e.target.value })}
                           className="w-full px-3 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:border-[#064e3b]"
                         >
-                          <option value="Muamalah">Muamalah</option>
-                          <option value="Usrah">Usrah</option>
+                          <option value="Muamala">Muamala</option>
+                          <option value="Usra">Usra</option>
                           <option value="General Fiqh">General Fiqh</option>
                         </select>
                         <input
@@ -1493,8 +1493,8 @@ export default function AdminPage() {
                     onChange={(e) => setEditingPaper({ ...editingPaper, department: e.target.value })}
                     className="w-full px-3 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:border-[#064e3b]"
                   >
-                    <option value="Muamalah">Muamalah</option>
-                    <option value="Usrah">Usrah</option>
+                    <option value="Muamala">Muamala</option>
+                    <option value="Usra">Usra</option>
                     <option value="General Fiqh">General Fiqh</option>
                   </select>
                 </div>
