@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://wafycampus-ifc.vercel.app"),
   title: "2nd International Fiqh Conference | Wafy Campus Kalikavu",
   description:
-    "Official portal of the 2nd International Fiqh Conference organized by the Department of Shari'ah, Wafy Campus, Kalikavu, Kerala, India (January 29–30, 2027). Theme: Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development.",
+    "Official portal of the 2nd International Fiqh Conference organized by the Department of Shari'ah, Wafy Campus, Kalikavu, Kerala, India (January 30–31, 2027). Theme: Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development.",
   keywords: [
     "International Fiqh Conference",
     "2nd International Fiqh Conference",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2nd International Fiqh Conference | Wafy Campus Kalikavu",
     description:
-      "Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development — January 29–30, 2027 at Wafy Campus, Kalikavu, Kerala, India.",
+      "Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development — January 30–31, 2027 at Wafy Campus, Kalikavu, Kerala, India.",
     images: [
       {
         url: "/logo.png",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "2nd International Fiqh Conference | Wafy Campus Kalikavu",
     description:
-      "Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development — January 29–30, 2027.",
+      "Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development — January 30–31, 2027.",
     images: ["/logo.png"],
   },
 };

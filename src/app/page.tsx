@@ -7,7 +7,7 @@ import GalleryShowcase from "@/components/GalleryShowcase";
 import ResearchPapers from "@/components/ResearchPapers";
 import RegistrationSection from "@/components/RegistrationSection";
 import Footer from "@/components/Footer";
-import InstagramFloatingButton from "@/components/InstagramFloatingButton";
+import QuizFloatingButton from "@/components/QuizFloatingButton";
 
 export default function Home() {
   return (
@@ -39,8 +39,8 @@ export default function Home() {
       {/* Comprehensive Campus & Department Footer */}
       <Footer />
 
-      {/* Floating Instagram Icon (Bottom-Right) */}
-      <InstagramFloatingButton />
+      {/* Floating Registration for Quiz Button (Bottom-Right) */}
+      <QuizFloatingButton />
     </main>
   );
 }

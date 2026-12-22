@@ -46,7 +46,7 @@ export const CONFERENCE_INFO = {
   parentOrg: "Coordination of Islamic Colleges (CIC)",
   themeSeason2: "Application of Maqāṣid al-Shari'ah in Technology, Finance, and Sustainable Development",
   themeSeason1: "Islamic Finance Principles: Strength & Opportunities for India's Ethical Growth",
-  dates: "January 29–30, 2027",
+  dates: "January 30–31, 2027",
   time: "2-Day International Academic Conference",
   venue: "Wafy Campus, Kalikavu, Kerala, India",
   organizedBy: "Department of Shari'ah & Wafy Campus (in collaboration with Wafy Campus Students’ Union)",

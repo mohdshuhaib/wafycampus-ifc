@@ -77,6 +77,26 @@ CREATE TABLE IF NOT EXISTS public.registrations (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- 6. QUIZ REGISTRATIONS TABLE (Razorpay Paid Participants)
+CREATE TABLE IF NOT EXISTS public.quiz_registrations (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  dob TEXT NOT NULL,
+  college TEXT NOT NULL,
+  whatsapp TEXT NOT NULL,
+  email TEXT NOT NULL,
+  place TEXT NOT NULL,
+  amount INT DEFAULT 30,
+  razorpay_order_id TEXT UNIQUE NOT NULL,
+  razorpay_payment_id TEXT,
+  razorpay_signature TEXT,
+  payment_status TEXT DEFAULT 'pending',
+  login_id TEXT NOT NULL,
+  password TEXT NOT NULL,
+  notify_opt_in BOOLEAN DEFAULT false,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 -- ==============================================================================
 -- PERMISSIONS & ACCESS CONTROL (CRITICAL: Grants access to anon & authenticated)
 -- ==============================================================================
@@ -91,6 +111,7 @@ ALTER TABLE public.videos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.gallery ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_papers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.registrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.quiz_registrations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
 
 -- Allow public read and write access
@@ -105,3 +126,6 @@ CREATE POLICY "Allow all on research_papers" ON public.research_papers FOR ALL U
 
 DROP POLICY IF EXISTS "Allow all on registrations" ON public.registrations;
 CREATE POLICY "Allow all on registrations" ON public.registrations FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow all on quiz_registrations" ON public.quiz_registrations;
+CREATE POLICY "Allow all on quiz_registrations" ON public.quiz_registrations FOR ALL USING (true) WITH CHECK (true);

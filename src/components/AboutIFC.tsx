@@ -152,7 +152,7 @@ export default function AboutIFC() {
                   Dates
                 </div>
                 <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
-                  January 29–30, 2027
+                  January 30–31, 2027
                 </div>
               </div>
             </div>
@@ -297,7 +297,7 @@ export default function AboutIFC() {
           </div>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-            Building on the academic momentum of its inaugural edition, the <strong className="text-slate-900">Department of Shari&apos;ah</strong> in collaboration with the <strong className="text-slate-900">Wafy Campus Students’ Union</strong> at Wafy Campus, Kalikavu, is organizing the <strong className="text-slate-900">2nd International Fiqh Conference</strong> on <strong className="text-slate-900">January 29–30, 2027</strong>. The conference aims to bridge classical Islamic legal scholarship with contemporary interdisciplinary research in technology, economics, and sustainability. It seeks to provide a global intellectual forum for jurists, economists, technologists, academicians, and young researchers to deliberate on how Maqāṣid al-Shari&apos;ah can guide ethical innovation and inclusive development.
+            Building on the academic momentum of its inaugural edition, the <strong className="text-slate-900">Department of Shari&apos;ah</strong> in collaboration with the <strong className="text-slate-900">Wafy Campus Students’ Union</strong> at Wafy Campus, Kalikavu, is organizing the <strong className="text-slate-900">2nd International Fiqh Conference</strong> on <strong className="text-slate-900">January 30–31, 2027</strong>. The conference aims to bridge classical Islamic legal scholarship with contemporary interdisciplinary research in technology, economics, and sustainability. It seeks to provide a global intellectual forum for jurists, economists, technologists, academicians, and young researchers to deliberate on how Maqāṣid al-Shari&apos;ah can guide ethical innovation and inclusive development.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
