@@ -276,3 +276,26 @@ export async function updateQuizNotifyOptIn(loginId: string, optIn: boolean): Pr
     )
   );
 }
+
+export async function deletePendingQuizOrder(orderId: string): Promise<void> {
+  if (SUPABASE_URL && SUPABASE_KEY) {
+    try {
+      await fetch(
+        `${SUPABASE_URL}/rest/v1/quiz_registrations?razorpay_order_id=eq.${encodeURIComponent(orderId)}&payment_status=neq.paid`,
+        {
+          method: "DELETE",
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+          },
+        }
+      );
+    } catch (e) {
+      console.warn("Supabase deletePendingQuizOrder exception:", e);
+    }
+  }
+  const list = getLocalQuizStore();
+  saveLocalQuizStore(
+    list.filter((item) => !(item.razorpayOrderId === orderId && item.paymentStatus !== "paid"))
+  );
+}

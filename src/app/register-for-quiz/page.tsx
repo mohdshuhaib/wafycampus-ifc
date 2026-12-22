@@ -220,12 +220,46 @@ export default function RegisterForQuizPage() {
       // 2. Load Razorpay Checkout Script
       const scriptLoaded = await loadRazorpayScript();
       if (!scriptLoaded || !window.Razorpay) {
+        localStorage.removeItem(PENDING_ORDER_KEY);
+        localStorage.removeItem(PENDING_VERIFY_KEY);
+        setPendingOrderId(null);
+        await fetch("/api/quiz/cancel-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId }),
+        }).catch(() => {});
         setErrorMsg(
           "Could not load Razorpay Checkout. Please disable any script blocker or check your internet connection and try again."
         );
         setIsProcessing(false);
         return;
       }
+
+      const cleanupCancelledOrder = async (customMessage: string, isError = false) => {
+        localStorage.removeItem(PENDING_ORDER_KEY);
+        localStorage.removeItem(PENDING_VERIFY_KEY);
+        setPendingOrderId(null);
+        try {
+          const cancelRes = await fetch("/api/quiz/cancel-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderId }),
+          });
+          const cancelData = await cancelRes.json();
+          if (cancelRes.ok && cancelData.paid && cancelData.registration) {
+            setRegistration(cancelData.registration);
+            setErrorMsg("");
+            setStatusNotice("");
+            return;
+          }
+        } catch {}
+
+        if (isError) {
+          setErrorMsg(customMessage);
+        } else {
+          setStatusNotice(customMessage);
+        }
+      };
 
       // 3. Open Razorpay Modal
       const rzp = new window.Razorpay({
@@ -260,21 +294,23 @@ export default function RegisterForQuizPage() {
         },
         modal: {
           confirm_close: true,
-          ondismiss: () => {
+          ondismiss: async () => {
             setIsProcessing(false);
-            setStatusNotice(
-              "Payment window was closed. If you completed the payment or pressed back, click 'Check / Verify Payment Status' below—do not pay twice."
+            await cleanupCancelledOrder(
+              "Payment was cancelled. Your incomplete registration data has been cleared — you can submit again anytime.",
+              false
             );
           },
         },
       });
 
-      rzp.on("payment.failed", (resp: unknown) => {
+      rzp.on("payment.failed", async (resp: unknown) => {
         const failedResp = resp as { error?: { description?: string } };
         setIsProcessing(false);
-        setErrorMsg(
+        await cleanupCancelledOrder(
           failedResp?.error?.description ||
-            "Payment failed or was cancelled. Please try again or check payment status if money was debited."
+            "Payment failed or was cancelled. Your incomplete registration has been cleared — please try again.",
+          true
         );
       });
 
