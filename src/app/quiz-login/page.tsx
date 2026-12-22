@@ -272,82 +272,71 @@ export default function QuizLoginPage() {
           /* ============================================================ */
           <div className="space-y-6">
             {/* Welcome Card */}
-            <div className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#047857] text-[11px] font-black uppercase tracking-widest mb-2">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Verified Quiz Participant</span>
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
-                    Welcome, {participant.name}
-                  </h1>
-                  <p className="text-xs font-mono text-slate-500 mt-1">
-                    Login ID: <strong className="text-slate-800">{participant.loginId}</strong>
-                  </p>
-                </div>
-
-                <div className="px-4 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-right self-start sm:self-auto">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-[#047857]">
-                    Registration Status
-                  </div>
-                  <div className="text-sm font-black text-slate-900">
-                    PAID (₹{participant.amount})
-                  </div>
-                </div>
+            <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm">
+              <div className="pb-6 border-b border-slate-100">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#047857] text-[11px] font-black uppercase tracking-widest mb-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Verified Quiz Participant</span>
+                </span>
+                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 break-words">
+                  Welcome, {participant.name}
+                </h1>
+                <p className="text-xs sm:text-sm font-mono text-slate-500 mt-1 break-all">
+                  Login ID: <strong className="text-slate-800">{participant.loginId}</strong>
+                </p>
               </div>
 
-              {/* Submitted Details Grid */}
+              {/* Submitted Details Grid — Full text visible across all devices */}
               <div className="pt-6">
                 <h2 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-4">
                   Your Submitted Registration Data
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3 min-w-0">
                     <User className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="text-[10px] font-bold uppercase text-slate-400">Name</div>
-                      <div className="text-sm font-bold text-slate-900">{participant.name}</div>
+                      <div className="text-sm font-bold text-slate-900 break-words">{participant.name}</div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3">
+                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3 min-w-0">
                     <Calendar className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="text-[10px] font-bold uppercase text-slate-400">Date of Birth</div>
-                      <div className="text-sm font-bold text-slate-900">{participant.dob}</div>
+                      <div className="text-sm font-bold text-slate-900 break-words">{participant.dob}</div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3">
+                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3 min-w-0">
                     <Building className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="text-[10px] font-bold uppercase text-slate-400">College</div>
-                      <div className="text-sm font-bold text-slate-900">{participant.college}</div>
+                      <div className="text-sm font-bold text-slate-900 break-words">{participant.college}</div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3">
+                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3 min-w-0">
                     <Phone className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="text-[10px] font-bold uppercase text-slate-400">WhatsApp</div>
-                      <div className="text-sm font-bold text-slate-900">{participant.whatsapp}</div>
+                      <div className="text-sm font-bold text-slate-900 break-all">{participant.whatsapp}</div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3">
+                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3 min-w-0">
                     <Mail className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <div className="overflow-hidden">
+                    <div className="min-w-0 flex-1">
                       <div className="text-[10px] font-bold uppercase text-slate-400">Email</div>
-                      <div className="text-sm font-bold text-slate-900 truncate">{participant.email}</div>
+                      <div className="text-sm font-bold text-slate-900 break-all">{participant.email}</div>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3">
+                  <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-start gap-3 min-w-0">
                     <MapPin className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="text-[10px] font-bold uppercase text-slate-400">Place</div>
-                      <div className="text-sm font-bold text-slate-900">{participant.place}</div>
+                      <div className="text-sm font-bold text-slate-900 break-words">{participant.place}</div>
                     </div>
                   </div>
                 </div>
