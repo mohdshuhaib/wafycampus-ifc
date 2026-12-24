@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // Create Razorpay order for ₹30 (3000 paise)
+    // Create Razorpay order for ₹100 (10000 paise)
     const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
     const receiptId = `quiz_${Date.now()}`;
     const orderRes = await fetch("https://api.razorpay.com/v1/orders", {
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        amount: 3000,
+        amount: 10000,
         currency: "INR",
         receipt: receiptId,
         notes: {
@@ -103,7 +103,7 @@ export async function POST(req: Request) {
       whatsapp,
       email,
       place,
-      amount: 30,
+      amount: 100,
       razorpayOrderId: orderData.id,
       paymentStatus: "pending",
       loginId,

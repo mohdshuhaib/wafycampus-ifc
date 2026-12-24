@@ -89,7 +89,7 @@ function mapSupabaseRow(r: Record<string, unknown>): QuizRegistration {
     whatsapp: String(r.whatsapp || ""),
     email: String(r.email || ""),
     place: String(r.place || ""),
-    amount: Number(r.amount || 30),
+    amount: Number(r.amount || 100),
     razorpayOrderId: String(r.razorpay_order_id || ""),
     razorpayPaymentId: r.razorpay_payment_id ? String(r.razorpay_payment_id) : undefined,
     razorpaySignature: r.razorpay_signature ? String(r.razorpay_signature) : undefined,

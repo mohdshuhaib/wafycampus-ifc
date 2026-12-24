@@ -261,7 +261,7 @@ export default function QuizLoginPage() {
               <div className="mt-6 pt-5 border-t border-slate-100 text-center text-xs text-slate-500">
                 Haven&apos;t registered yet?{" "}
                 <Link href="/register-for-quiz" className="font-bold text-[#047857] underline">
-                  Register for Quiz (₹30)
+                  Register for Quiz (₹100)
                 </Link>
               </div>
             </div>

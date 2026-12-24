@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS public.quiz_registrations (
   whatsapp TEXT NOT NULL,
   email TEXT NOT NULL,
   place TEXT NOT NULL,
-  amount INT DEFAULT 30,
+  amount INT DEFAULT 100,
   razorpay_order_id TEXT UNIQUE NOT NULL,
   razorpay_payment_id TEXT,
   razorpay_signature TEXT,

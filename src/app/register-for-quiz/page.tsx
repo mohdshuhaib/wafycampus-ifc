@@ -267,7 +267,7 @@ export default function RegisterForQuizPage() {
         amount,
         currency,
         name: "IFC Season 2 — Wafy Campus Kalikavu",
-        description: "Quiz Registration Fee (₹30)",
+        description: "Quiz Registration Fee (₹100)",
         image: "/logo.png",
         order_id: orderId,
         prefill: {
@@ -467,7 +467,7 @@ export default function RegisterForQuizPage() {
             Register for <span className="text-[#047857]">Quiz</span>
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
-            Complete your registration and ₹30 entry fee via Razorpay to receive your instant Quiz Login credentials.
+            Complete your registration and ₹100 entry fee via Razorpay to receive your instant Quiz Login credentials.
           </p>
         </div>
 
@@ -769,7 +769,7 @@ export default function RegisterForQuizPage() {
                       Secured by Razorpay • Instant automatic verification
                     </div>
                   </div>
-                  <div className="text-2xl font-black text-[#047857]">₹30</div>
+                  <div className="text-2xl font-black text-[#047857]">₹100</div>
                 </div>
 
                 <button
@@ -778,7 +778,7 @@ export default function RegisterForQuizPage() {
                   className="w-full py-4 rounded-2xl bg-[#047857] hover:bg-[#064e3b] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#047857]/20 flex items-center justify-center gap-2.5 transition-all disabled:opacity-60 cursor-pointer"
                 >
                   <CreditCard className="w-5 h-5" />
-                  <span>{isProcessing ? "Processing Payment..." : "Pay ₹30 & Register Now"}</span>
+                  <span>{isProcessing ? "Processing Payment..." : "Pay ₹100 & Register Now"}</span>
                 </button>
               </div>
             </form>
