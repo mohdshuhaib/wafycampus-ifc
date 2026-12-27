@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import HeroVideo from "@/components/HeroVideo";
 import AboutIFC from "@/components/AboutIFC";
+import GuestsShowcase from "@/components/GuestsShowcase";
 import ShareeahDept from "@/components/ShareeahDept";
 import VideoShowcase from "@/components/VideoShowcase";
 import GalleryShowcase from "@/components/GalleryShowcase";
@@ -20,7 +21,10 @@ export default function Home() {
       {/* About IFC Section with highlighted animated typography */}
       <AboutIFC />
 
-      {/* Sharee'ah Department Section (2-Year PG, Usrah, Muamalah, 4 Classes) */}
+      {/* Distinguished Conference Guests (Top 3 + See All) */}
+      <GuestsShowcase />
+
+      {/* Shari'ah Department Section (2-Year PG, Usra, Muamala, 4 Classes) */}
       <ShareeahDept />
 
       {/* Latest News & YouTube Video Showcase (5 Highlighted Season 1 Videos) */}

@@ -33,6 +33,7 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
+    { name: "Guests", href: "#guests" },
     { name: "Shari'ah", href: "#department" },
     { name: "Highlights", href: "#videos" },
     { name: "Gallery", href: "#gallery" },
