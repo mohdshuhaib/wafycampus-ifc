@@ -1397,13 +1397,27 @@ export default function AdminPage() {
                       Switch between automated Razorpay Checkout and Normal GPay (Transaction ID entry).
                     </p>
                   </div>
-                  <Link
-                    href="/checkin"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#064e3b] text-xs font-bold hover:bg-emerald-100 self-start sm:self-auto"
-                  >
-                    <QrCode className="w-4 h-4" />
-                    <span>Open QR Check-In Scanner</span>
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const url = `${window.location.origin}/#register`;
+                        navigator.clipboard.writeText(url);
+                        showToast(`Copied link: ${url}`);
+                      }}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Copy #register Link</span>
+                    </button>
+                    <Link
+                      href="/checkin"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#064e3b] text-xs font-bold hover:bg-emerald-100"
+                    >
+                      <QrCode className="w-4 h-4" />
+                      <span>Open QR Check-In Scanner</span>
+                    </Link>
+                  </div>
                 </div>
 
                 <form onSubmit={handleSaveEventSettings} className="space-y-4">

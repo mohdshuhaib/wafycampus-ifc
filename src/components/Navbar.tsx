@@ -37,6 +37,7 @@ export default function Navbar() {
     { name: "Season 1 Highlights", href: "#videos" },
     { name: "Gallery", href: "#gallery" },
     { name: "Research Papers", href: "#papers" },
+    { name: "Event Registration", href: "#register" },
   ];
 
   return (
@@ -145,7 +146,7 @@ export default function Navbar() {
                 className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider text-[#064e3b] bg-white hover:bg-emerald-50 shadow-md transition-all duration-300 transform hover:-translate-y-0.5"
               >
                 <Calendar className="w-3.5 h-3.5" />
-                <span>Season 2 Info</span>
+                <span>Register Now</span>
               </a>
             </div>
 
@@ -220,7 +221,7 @@ export default function Navbar() {
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm uppercase tracking-wider text-[#064e3b] bg-white shadow-lg"
               >
                 <Calendar className="w-4 h-4" />
-                Season 2 Registration
+                Event Registration
               </a>
             </div>
           </div>

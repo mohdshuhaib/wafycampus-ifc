@@ -66,18 +66,7 @@ CREATE TABLE IF NOT EXISTS public.research_papers (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 5. REGISTRATIONS TABLE
-CREATE TABLE IF NOT EXISTS public.registrations (
-  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  full_name TEXT NOT NULL,
-  email TEXT NOT NULL,
-  phone TEXT NOT NULL,
-  institution TEXT NOT NULL,
-  delegation_type TEXT DEFAULT 'Individual',
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 6. QUIZ REGISTRATIONS TABLE (Razorpay Paid Participants)
+-- 5. QUIZ REGISTRATIONS TABLE (Razorpay Paid Participants)
 CREATE TABLE IF NOT EXISTS public.quiz_registrations (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
@@ -150,7 +139,6 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authentic
 ALTER TABLE public.videos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.gallery ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_papers ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.registrations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.quiz_registrations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.event_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.event_registrations ENABLE ROW LEVEL SECURITY;
@@ -165,9 +153,6 @@ CREATE POLICY "Allow all on gallery" ON public.gallery FOR ALL USING (true) WITH
 
 DROP POLICY IF EXISTS "Allow all on research_papers" ON public.research_papers;
 CREATE POLICY "Allow all on research_papers" ON public.research_papers FOR ALL USING (true) WITH CHECK (true);
-
-DROP POLICY IF EXISTS "Allow all on registrations" ON public.registrations;
-CREATE POLICY "Allow all on registrations" ON public.registrations FOR ALL USING (true) WITH CHECK (true);
 
 DROP POLICY IF EXISTS "Allow all on quiz_registrations" ON public.quiz_registrations;
 CREATE POLICY "Allow all on quiz_registrations" ON public.quiz_registrations FOR ALL USING (true) WITH CHECK (true);

@@ -513,7 +513,7 @@ export default function RegistrationSection() {
   };
 
   return (
-    <section id="register" className="relative py-20 sm:py-28 bg-white overflow-hidden border-t border-slate-200/80">
+    <section id="register" className="relative py-20 sm:py-28 bg-white overflow-hidden border-t border-slate-200/80 scroll-mt-20">
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Conference Description */}
         <div className="text-center mb-10">
