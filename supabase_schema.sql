@@ -86,17 +86,19 @@ CREATE TABLE IF NOT EXISTS public.quiz_registrations (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 7. EVENT SETTINGS TABLE (Razorpay vs Normal GPay Mode)
+-- 7. EVENT SETTINGS TABLE (Razorpay vs Normal GPay Mode + Registration Locks)
 CREATE TABLE IF NOT EXISTS public.event_settings (
   id TEXT PRIMARY KEY DEFAULT 'default',
   payment_mode TEXT DEFAULT 'razorpay',
   gpay_upi_id TEXT DEFAULT 'ifcwafycampus@okicici',
   gpay_name TEXT DEFAULT 'IFC Wafy Campus Kalikavu',
+  event_locked BOOLEAN DEFAULT false,
+  quiz_locked BOOLEAN DEFAULT false,
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-INSERT INTO public.event_settings (id, payment_mode, gpay_upi_id, gpay_name)
-VALUES ('default', 'razorpay', 'ifcwafycampus@okicici', 'IFC Wafy Campus Kalikavu')
+INSERT INTO public.event_settings (id, payment_mode, gpay_upi_id, gpay_name, event_locked, quiz_locked)
+VALUES ('default', 'razorpay', 'ifcwafycampus@okicici', 'IFC Wafy Campus Kalikavu', false, false)
 ON CONFLICT (id) DO NOTHING;
 
 -- 8. EVENT REGISTRATIONS TABLE (Conference Passes + QR Check-in)

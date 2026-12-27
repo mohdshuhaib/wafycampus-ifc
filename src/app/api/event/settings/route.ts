@@ -14,14 +14,30 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const paymentMode: EventPaymentMode = body.paymentMode === "gpay" ? "gpay" : "razorpay";
-    const gpayUpiId = String(body.gpayUpiId || "ifcwafycampus@okicici").trim();
-    const gpayName = String(body.gpayName || "IFC Wafy Campus Kalikavu").trim();
+    const current = await getEventSettings();
+
+    const paymentMode: EventPaymentMode =
+      body.paymentMode !== undefined
+        ? body.paymentMode === "gpay"
+          ? "gpay"
+          : "razorpay"
+        : current.paymentMode;
+
+    const gpayUpiId =
+      body.gpayUpiId !== undefined ? String(body.gpayUpiId).trim() : current.gpayUpiId;
+    const gpayName =
+      body.gpayName !== undefined ? String(body.gpayName).trim() : current.gpayName;
+    const eventLocked =
+      body.eventLocked !== undefined ? Boolean(body.eventLocked) : Boolean(current.eventLocked);
+    const quizLocked =
+      body.quizLocked !== undefined ? Boolean(body.quizLocked) : Boolean(current.quizLocked);
 
     const updated = await updateEventSettings({
       paymentMode,
       gpayUpiId,
       gpayName,
+      eventLocked,
+      quizLocked,
     });
     return NextResponse.json({ success: true, settings: updated });
   } catch (err: unknown) {

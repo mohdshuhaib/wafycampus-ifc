@@ -5,7 +5,6 @@ import ShareeahDept from "@/components/ShareeahDept";
 import VideoShowcase from "@/components/VideoShowcase";
 import GalleryShowcase from "@/components/GalleryShowcase";
 import ResearchPapers from "@/components/ResearchPapers";
-import RegistrationSection from "@/components/RegistrationSection";
 import Footer from "@/components/Footer";
 import QuizFloatingButton from "@/components/QuizFloatingButton";
 
@@ -33,13 +32,10 @@ export default function Home() {
       {/* PDF Research Papers Section (Read Now & Download) */}
       <ResearchPapers />
 
-      {/* Delegate Registration Section */}
-      <RegistrationSection />
-
       {/* Comprehensive Campus & Department Footer */}
       <Footer />
 
-      {/* Floating Registration for Quiz Button (Bottom-Right) */}
+      {/* Floating Register Button + Choice Modal (Bottom-Right) */}
       <QuizFloatingButton />
     </main>
   );

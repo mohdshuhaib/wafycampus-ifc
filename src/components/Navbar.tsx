@@ -33,11 +33,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Shari'ah Dept", href: "#department" },
-    { name: "Season 1 Highlights", href: "#videos" },
+    { name: "Shari'ah", href: "#department" },
+    { name: "Highlights", href: "#videos" },
     { name: "Gallery", href: "#gallery" },
-    { name: "Research Papers", href: "#papers" },
-    { name: "Event Registration", href: "#register" },
+    { name: "Papers", href: "#papers" },
   ];
 
   return (
@@ -90,7 +89,7 @@ export default function Navbar() {
                   aria-expanded={aboutDropdownOpen}
                   className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-100 hover:text-white hover:bg-emerald-700/50 rounded-full transition-all duration-200"
                 >
-                  <span>About IFC</span>
+                  <span>About</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
                       aboutDropdownOpen ? "rotate-180" : ""
@@ -141,13 +140,13 @@ export default function Navbar() {
 
             {/* CTA Button */}
             <div className="hidden sm:flex items-center gap-3">
-              <a
-                href="#register"
+              <Link
+                href="/event-registration"
                 className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider text-[#064e3b] bg-white hover:bg-emerald-50 shadow-md transition-all duration-300 transform hover:-translate-y-0.5"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Register Now</span>
-              </a>
+              </Link>
             </div>
 
             {/* Mobile Hamburger Toggle */}
@@ -180,7 +179,7 @@ export default function Navbar() {
                 onClick={() => setMobileAboutOpen((prev) => !prev)}
                 className="w-full flex items-center justify-between py-2 text-base font-semibold text-white"
               >
-                <span>About IFC</span>
+                <span>About</span>
                 <ChevronDown
                   className={`w-4 h-4 text-emerald-300 transition-transform duration-200 ${
                     mobileAboutOpen ? "rotate-180" : ""
@@ -215,14 +214,14 @@ export default function Navbar() {
               </a>
             ))}
             <div className="pt-3 border-t border-emerald-700">
-              <a
-                href="#register"
+              <Link
+                href="/event-registration"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm uppercase tracking-wider text-[#064e3b] bg-white shadow-lg"
               >
                 <Calendar className="w-4 h-4" />
                 Event Registration
-              </a>
+              </Link>
             </div>
           </div>
         </div>

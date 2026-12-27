@@ -21,7 +21,8 @@ import {
   RefreshCw,
   ExternalLink,
   Copy,
-  Check
+  Check,
+  Lock
 } from "lucide-react";
 import type { QuizRegistration } from "@/lib/quizDb";
 
@@ -81,6 +82,16 @@ export default function RegisterForQuizPage() {
   const [pendingOrderId, setPendingOrderId] = useState<string | null>(null);
   const [registration, setRegistration] = useState<QuizRegistration | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [quizLocked, setQuizLocked] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/event/settings", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.quizLocked) setQuizLocked(true);
+      })
+      .catch(() => {});
+  }, []);
 
   const verifyPaymentWithRetry = useCallback(
     async (payload: {
@@ -512,9 +523,29 @@ export default function RegisterForQuizPage() {
         )}
 
         {/* ============================================================ */}
-        {/* SUCCESS SCREEN */}
+        {/* LOCKED BY ADMIN OR SUCCESS SCREEN OR FORM */}
         {/* ============================================================ */}
-        {registration ? (
+        {quizLocked ? (
+          <div className="p-8 sm:p-12 rounded-3xl bg-white border-2 border-rose-200 shadow-sm text-center space-y-4">
+            <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+              <Lock className="w-8 h-8" />
+            </div>
+            <h2 className="text-2xl font-black text-slate-900">
+              Quiz Registration Closed
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mx-auto">
+              This page is locked by the administrator because quiz registration is currently closed.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#064e3b] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#043d2e]"
+              >
+                Return to Home
+              </Link>
+            </div>
+          </div>
+        ) : registration ? (
           <div className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-8">
             <div className="text-center">
               <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-[#047857] flex items-center justify-center mx-auto mb-4">

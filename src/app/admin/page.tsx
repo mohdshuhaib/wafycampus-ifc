@@ -30,7 +30,8 @@ import {
   Award,
   CreditCard,
   Smartphone,
-  Ticket
+  Ticket,
+  Unlock
 } from "lucide-react";
 import {
   extractYoutubeId,
@@ -157,6 +158,39 @@ export default function AdminPage() {
       showToast("Error saving payment setup");
     } finally {
       setSavingSettings(false);
+    }
+  };
+
+  const handleToggleRegistrationLock = async (type: "event" | "quiz") => {
+    const nextPayload =
+      type === "event"
+        ? { eventLocked: !eventSettings.eventLocked }
+        : { quizLocked: !eventSettings.quizLocked };
+    try {
+      const res = await fetch("/api/event/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nextPayload)
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setEventSettings(data.settings);
+        if (type === "event") {
+          showToast(
+            data.settings.eventLocked
+              ? "Event Registration LOCKED by Admin"
+              : "Event Registration UNLOCKED"
+          );
+        } else {
+          showToast(
+            data.settings.quizLocked
+              ? "Quiz Registration LOCKED by Admin"
+              : "Quiz Registration UNLOCKED"
+          );
+        }
+      }
+    } catch {
+      showToast("Failed to update lock status");
     }
   };
 
@@ -1400,15 +1434,36 @@ export default function AdminPage() {
                   <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
                     <button
                       type="button"
+                      onClick={() => handleToggleRegistrationLock("event")}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold cursor-pointer transition-colors ${
+                        eventSettings.eventLocked
+                          ? "bg-rose-600 hover:bg-rose-700 text-white"
+                          : "bg-amber-100 hover:bg-amber-200 text-amber-900"
+                      }`}
+                    >
+                      {eventSettings.eventLocked ? (
+                        <>
+                          <Unlock className="w-4 h-4" />
+                          <span>Locked (Click to Unlock)</span>
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="w-4 h-4" />
+                          <span>Lock Event Registration</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => {
-                        const url = `${window.location.origin}/#register`;
+                        const url = `${window.location.origin}/event-registration`;
                         navigator.clipboard.writeText(url);
                         showToast(`Copied link: ${url}`);
                       }}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"
                     >
                       <ExternalLink className="w-4 h-4" />
-                      <span>Copy #register Link</span>
+                      <span>Copy Event Link</span>
                     </button>
                     <Link
                       href="/checkin"
@@ -1611,14 +1666,37 @@ export default function AdminPage() {
                     {quizRegistrations.filter((q) => q.notifyOptIn).length}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleExportQuizExcel}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold uppercase tracking-wider shadow-xs self-start sm:self-auto cursor-pointer"
-                >
-                  <FileSpreadsheet className="w-4 h-4" />
-                  <span>Export to Excel</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleRegistrationLock("quiz")}
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold cursor-pointer transition-colors ${
+                      eventSettings.quizLocked
+                        ? "bg-rose-600 hover:bg-rose-700 text-white"
+                        : "bg-amber-100 hover:bg-amber-200 text-amber-900"
+                    }`}
+                  >
+                    {eventSettings.quizLocked ? (
+                      <>
+                        <Unlock className="w-4 h-4" />
+                        <span>Locked (Click to Unlock)</span>
+                      </>
+                    ) : (
+                      <>
+                        <Lock className="w-4 h-4" />
+                        <span>Lock Quiz Registration</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportQuizExcel}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold uppercase tracking-wider shadow-xs cursor-pointer"
+                  >
+                    <FileSpreadsheet className="w-4 h-4" />
+                    <span>Export to Excel</span>
+                  </button>
+                </div>
               </div>
 
               {quizRegistrations.length === 0 ? (

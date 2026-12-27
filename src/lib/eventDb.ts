@@ -9,6 +9,8 @@ export interface EventSettings {
   paymentMode: EventPaymentMode;
   gpayUpiId: string;
   gpayName: string;
+  eventLocked?: boolean;
+  quizLocked?: boolean;
 }
 
 export interface EventRegistration {
@@ -45,6 +47,8 @@ const DEFAULT_SETTINGS: EventSettings = {
   paymentMode: "razorpay",
   gpayUpiId: "ifcwafycampus@okicici",
   gpayName: "IFC Wafy Campus Kalikavu",
+  eventLocked: false,
+  quizLocked: false,
 };
 
 export function calculateTicketAmount(passType: EventPassType, days: EventDays): number {
@@ -134,6 +138,8 @@ export async function getEventSettings(): Promise<EventSettings> {
             paymentMode: (rows[0].payment_mode as EventPaymentMode) || "razorpay",
             gpayUpiId: String(rows[0].gpay_upi_id || DEFAULT_SETTINGS.gpayUpiId),
             gpayName: String(rows[0].gpay_name || DEFAULT_SETTINGS.gpayName),
+            eventLocked: Boolean(rows[0].event_locked),
+            quizLocked: Boolean(rows[0].quiz_locked),
           };
         }
       }
@@ -159,6 +165,8 @@ export async function updateEventSettings(settings: EventSettings): Promise<Even
           payment_mode: settings.paymentMode,
           gpay_upi_id: settings.gpayUpiId,
           gpay_name: settings.gpayName,
+          event_locked: Boolean(settings.eventLocked),
+          quiz_locked: Boolean(settings.quizLocked),
         }),
       });
     } catch {}

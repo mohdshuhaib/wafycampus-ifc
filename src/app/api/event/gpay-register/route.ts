@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   calculateTicketAmount,
   generateTicketId,
+  getEventSettings,
   saveEventRegistration,
   type EventDays,
   type EventPassType,
@@ -11,6 +12,13 @@ import { sendDigitalTicketEmail } from "@/lib/emailTicket";
 
 export async function POST(req: Request) {
   try {
+    const settings = await getEventSettings();
+    if (settings.eventLocked) {
+      return NextResponse.json(
+        { error: "Event registration is currently closed and locked by the administrator." },
+        { status: 403 }
+      );
+    }
     const body = await req.json();
     const passType: EventPassType = body.passType === "professional" ? "professional" : "student";
     const days: EventDays = Number(body.days) === 2 ? 2 : 1;

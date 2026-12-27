@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Sparkles,
   Calendar,
   MapPin,
   Building2,
@@ -116,7 +115,6 @@ export default function AboutIFC() {
           {/* Top Badges */}
           <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#047857] text-xs font-black uppercase tracking-widest shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
               <span>Wafy Campus Kalikavu • Faculty of Islamic Jurisprudence</span>
             </div>
 

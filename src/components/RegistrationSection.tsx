@@ -20,10 +20,10 @@ import {
   FileDown,
   Utensils,
   BedDouble,
-  Sparkles,
   Copy,
   Check,
-  Smartphone
+  Smartphone,
+  Lock
 } from "lucide-react";
 import {
   calculateTicketAmount,
@@ -513,12 +513,11 @@ export default function RegistrationSection() {
   };
 
   return (
-    <section id="register" className="relative py-20 sm:py-28 bg-white overflow-hidden border-t border-slate-200/80 scroll-mt-20">
+    <section id="register" className="relative py-12 sm:py-20 bg-[#f5f5f7] overflow-hidden scroll-mt-20">
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Conference Description */}
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#047857] text-xs font-black uppercase tracking-widest mb-4">
-            <Sparkles className="w-4 h-4 text-[#059669]" />
             <span>Conference Pass Booking</span>
           </div>
 
@@ -528,21 +527,21 @@ export default function RegistrationSection() {
 
           {/* Event Summary Bar */}
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto text-left">
-            <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-center gap-3">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-3">
               <Clock className="w-5 h-5 text-[#047857] shrink-0" />
               <div>
                 <div className="text-[10px] font-black uppercase text-slate-400">Duration</div>
                 <div className="text-sm font-bold text-slate-900">2 Days</div>
               </div>
             </div>
-            <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-center gap-3">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-3">
               <Calendar className="w-5 h-5 text-[#047857] shrink-0" />
               <div>
                 <div className="text-[10px] font-black uppercase text-slate-400">Date</div>
                 <div className="text-sm font-bold text-slate-900">30 - 31 January 2027</div>
               </div>
             </div>
-            <div className="p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200/80 flex items-center gap-3">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-3">
               <MapPin className="w-5 h-5 text-[#047857] shrink-0" />
               <div>
                 <div className="text-[10px] font-black uppercase text-slate-400">Venue</div>
@@ -567,9 +566,21 @@ export default function RegistrationSection() {
         </div>
 
         {/* ============================================================ */}
-        {/* DIGITAL TICKET VIEW */}
+        {/* LOCKED BY ADMIN SCREEN */}
         {/* ============================================================ */}
-        {ticket ? (
+        {settings.eventLocked ? (
+          <div className="max-w-xl mx-auto p-8 sm:p-12 rounded-3xl bg-white border-2 border-rose-200 shadow-sm text-center space-y-4">
+            <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+              <Lock className="w-8 h-8" />
+            </div>
+            <h3 className="text-2xl font-black text-slate-900">
+              Event Registration Closed
+            </h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              This page is locked by the administrator because event registration is currently closed.
+            </p>
+          </div>
+        ) : ticket ? (
           <div className="p-6 sm:p-10 rounded-3xl bg-[#f5f5f7] border-2 border-emerald-500/40 shadow-sm space-y-6">
             <div className="text-center">
               <div className="w-14 h-14 rounded-2xl bg-[#047857] text-white flex items-center justify-center mx-auto mb-3 shadow-md">

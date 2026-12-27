@@ -6,6 +6,8 @@ export interface EventSettings {
   paymentMode: EventPaymentMode;
   gpayUpiId: string;
   gpayName: string;
+  eventLocked?: boolean;
+  quizLocked?: boolean;
 }
 
 export interface EventRegistration {

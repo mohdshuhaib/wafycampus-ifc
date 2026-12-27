@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getEventSettings } from "@/lib/eventDb";
 import {
   findPaidQuizByEmailOrPhone,
   generateLoginId,
@@ -10,6 +11,13 @@ import {
 
 export async function POST(req: Request) {
   try {
+    const settings = await getEventSettings();
+    if (settings.quizLocked) {
+      return NextResponse.json(
+        { error: "Quiz registration is currently closed and locked by the administrator." },
+        { status: 403 }
+      );
+    }
     const body = await req.json();
     const name = String(body.name || "").trim();
     const dob = String(body.dob || "").trim();
