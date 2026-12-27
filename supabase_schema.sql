@@ -97,6 +97,46 @@ CREATE TABLE IF NOT EXISTS public.quiz_registrations (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- 7. EVENT SETTINGS TABLE (Razorpay vs Normal GPay Mode)
+CREATE TABLE IF NOT EXISTS public.event_settings (
+  id TEXT PRIMARY KEY DEFAULT 'default',
+  payment_mode TEXT DEFAULT 'razorpay',
+  gpay_upi_id TEXT DEFAULT 'ifcwafycampus@okicici',
+  gpay_name TEXT DEFAULT 'IFC Wafy Campus Kalikavu',
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+INSERT INTO public.event_settings (id, payment_mode, gpay_upi_id, gpay_name)
+VALUES ('default', 'razorpay', 'ifcwafycampus@okicici', 'IFC Wafy Campus Kalikavu')
+ON CONFLICT (id) DO NOTHING;
+
+-- 8. EVENT REGISTRATIONS TABLE (Conference Passes + QR Check-in)
+CREATE TABLE IF NOT EXISTS public.event_registrations (
+  id TEXT PRIMARY KEY,
+  ticket_id TEXT UNIQUE NOT NULL,
+  pass_type TEXT NOT NULL,
+  days INT NOT NULL,
+  selected_date TEXT NOT NULL,
+  amount INT NOT NULL,
+  full_name TEXT NOT NULL,
+  mobile TEXT NOT NULL,
+  email TEXT NOT NULL,
+  institution_or_occupation TEXT NOT NULL,
+  course TEXT,
+  student_id_image TEXT,
+  accommodation_required BOOLEAN DEFAULT false,
+  gender TEXT NOT NULL,
+  payment_method TEXT DEFAULT 'razorpay',
+  payment_status TEXT DEFAULT 'pending',
+  razorpay_order_id TEXT,
+  razorpay_payment_id TEXT,
+  gpay_transaction_id TEXT,
+  checked_in BOOLEAN DEFAULT false,
+  checked_in_at TIMESTAMPTZ,
+  email_sent BOOLEAN DEFAULT false,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 -- ==============================================================================
 -- PERMISSIONS & ACCESS CONTROL (CRITICAL: Grants access to anon & authenticated)
 -- ==============================================================================
@@ -112,6 +152,8 @@ ALTER TABLE public.gallery ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_papers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.registrations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.quiz_registrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.event_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.event_registrations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
 
 -- Allow public read and write access
@@ -129,3 +171,9 @@ CREATE POLICY "Allow all on registrations" ON public.registrations FOR ALL USING
 
 DROP POLICY IF EXISTS "Allow all on quiz_registrations" ON public.quiz_registrations;
 CREATE POLICY "Allow all on quiz_registrations" ON public.quiz_registrations FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow all on event_settings" ON public.event_settings;
+CREATE POLICY "Allow all on event_settings" ON public.event_settings FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow all on event_registrations" ON public.event_registrations;
+CREATE POLICY "Allow all on event_registrations" ON public.event_registrations FOR ALL USING (true) WITH CHECK (true);

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import * as XLSX from "xlsx";
 import {
   Lock,
   Mail,
@@ -22,7 +23,14 @@ import {
   AlertCircle,
   Star,
   StarOff,
-  ArrowLeft
+  ArrowLeft,
+  QrCode,
+  FileSpreadsheet,
+  Users,
+  Award,
+  CreditCard,
+  Smartphone,
+  Ticket
 } from "lucide-react";
 import {
   extractYoutubeId,
@@ -31,6 +39,8 @@ import {
   getDrivePdfPreviewUrl
 } from "@/lib/driveUtils";
 import { VideoData, PaperData, GalleryData } from "@/lib/db";
+import type { EventRegistration, EventSettings } from "@/lib/eventDb";
+import type { QuizRegistration } from "@/lib/quizDb";
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -39,12 +49,23 @@ export default function AdminPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
 
-  const [activeTab, setActiveTab] = useState<"overview" | "videos" | "papers" | "gallery">("overview");
+  const [activeTab, setActiveTab] = useState<
+    "overview" | "videos" | "papers" | "gallery" | "event_registrations" | "quiz_registrations"
+  >("overview");
 
   // Database-backed Data States
   const [videos, setVideos] = useState<VideoData[]>([]);
   const [papers, setPapers] = useState<PaperData[]>([]);
   const [gallery, setGallery] = useState<GalleryData[]>([]);
+  const [eventRegistrations, setEventRegistrations] = useState<EventRegistration[]>([]);
+  const [quizRegistrations, setQuizRegistrations] = useState<QuizRegistration[]>([]);
+  const [eventSettings, setEventSettings] = useState<EventSettings>({
+    paymentMode: "razorpay",
+    gpayUpiId: "ifcwafycampus@okicici",
+    gpayName: "IFC Wafy Campus Kalikavu",
+  });
+  const [savingSettings, setSavingSettings] = useState(false);
+  const [previewStudentId, setPreviewStudentId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [notification, setNotification] = useState<string | null>(null);
 
@@ -90,19 +111,103 @@ export default function AdminPage() {
   const loadDatabaseData = async () => {
     setIsLoading(true);
     try {
-      const [resV, resP, resG] = await Promise.all([
+      const [resV, resP, resG, resR] = await Promise.all([
         fetch("/api/videos", { cache: "no-store" }),
         fetch("/api/papers", { cache: "no-store" }),
-        fetch("/api/gallery", { cache: "no-store" })
+        fetch("/api/gallery", { cache: "no-store" }),
+        fetch("/api/admin/registrations", { cache: "no-store" })
       ]);
       if (resV.ok) setVideos(await resV.json());
       if (resP.ok) setPapers(await resP.json());
       if (resG.ok) setGallery(await resG.json());
+      if (resR.ok) {
+        const regData = await resR.json();
+        setEventRegistrations(regData.eventRegistrations || []);
+        setQuizRegistrations(regData.quizRegistrations || []);
+        if (regData.eventSettings) setEventSettings(regData.eventSettings);
+      }
     } catch (e) {
       console.error("Error loading data from database:", e);
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleSaveEventSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingSettings(true);
+    try {
+      const res = await fetch("/api/event/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(eventSettings)
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setEventSettings(data.settings);
+        showToast(
+          `Payment mode switched to ${
+            data.settings.paymentMode === "gpay" ? "Normal GPay (Transaction ID)" : "Razorpay"
+          }`
+        );
+      } else {
+        showToast(data.error || "Failed to update payment setup");
+      }
+    } catch {
+      showToast("Error saving payment setup");
+    } finally {
+      setSavingSettings(false);
+    }
+  };
+
+  const handleExportEventExcel = () => {
+    const rows = eventRegistrations.map((r) => ({
+      "Ticket ID": r.ticketId,
+      "Full Name": r.fullName,
+      "Pass Type": r.passType === "student" ? "Student Pass" : "Professional Pass",
+      Days: r.days,
+      "Selected Date(s)": r.selectedDate,
+      "Amount (INR)": r.amount,
+      Mobile: r.mobile,
+      Email: r.email,
+      "Institution / Occupation": r.institutionOrOccupation,
+      Course: r.course || "-",
+      Accommodation: r.accommodationRequired ? "Yes" : "No",
+      Gender: r.gender,
+      "Payment Method": r.paymentMethod.toUpperCase(),
+      "Payment Status": r.paymentStatus.toUpperCase(),
+      "Transaction / Payment ID": r.razorpayPaymentId || r.gpayTransactionId || r.razorpayOrderId || "-",
+      "Checked In": r.checkedIn ? "Yes" : "No",
+      "Checked In At": r.checkedInAt || "-",
+      "Created At": r.createdAt || "-"
+    }));
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Event Registrations");
+    XLSX.writeFile(wb, `IFC-Event-Registrations-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    showToast("Exported Event Registrations to Excel");
+  };
+
+  const handleExportQuizExcel = () => {
+    const rows = quizRegistrations.map((r) => ({
+      Name: r.name,
+      "Login ID": r.loginId,
+      DOB: r.dob,
+      College: r.college,
+      WhatsApp: r.whatsapp,
+      Email: r.email,
+      Place: r.place,
+      "Amount (INR)": r.amount,
+      "Payment Status": r.paymentStatus.toUpperCase(),
+      "Payment ID": r.razorpayPaymentId || r.razorpayOrderId || "-",
+      "Notify Opt-In": r.notifyOptIn ? "Yes" : "No",
+      "Created At": r.createdAt || "-"
+    }));
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Quiz Registrations");
+    XLSX.writeFile(wb, `IFC-Quiz-Registrations-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    showToast("Exported Quiz Registrations to Excel");
   };
 
   useEffect(() => {
@@ -597,6 +702,8 @@ export default function AdminPage() {
             <nav className="flex flex-col gap-1.5">
               {[
                 { id: "overview", label: "Overview", icon: LayoutDashboard },
+                { id: "event_registrations", label: `Event Registration (${eventRegistrations.length})`, icon: Ticket },
+                { id: "quiz_registrations", label: `Quiz Registration (${quizRegistrations.length})`, icon: Award },
                 { id: "videos", label: `Videos (${videos.length})`, icon: Video },
                 { id: "papers", label: `Research Papers (${papers.length})`, icon: FileText },
                 { id: "gallery", label: `Gallery (${gallery.length})`, icon: Images },
@@ -619,6 +726,15 @@ export default function AdminPage() {
                 );
               })}
             </nav>
+            <div className="mt-4 pt-4 border-t border-slate-100">
+              <Link
+                href="/checkin"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-[#064e3b] border border-emerald-200 text-xs font-bold transition-colors"
+              >
+                <QrCode className="w-4 h-4" />
+                <span>Venue QR Check-In</span>
+              </Link>
+            </div>
           </div>
         </aside>
 
@@ -1265,6 +1381,277 @@ export default function AdminPage() {
               </div>
             </div>
           )}
+
+          {/* TAB 5: EVENT REGISTRATION (PAYMENT MODE SWITCH + REGISTRATIONS + EXCEL EXPORT) */}
+          {activeTab === "event_registrations" && (
+            <div className="space-y-8">
+              {/* Payment Mode Switcher */}
+              <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                  <div>
+                    <h3 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
+                      <CreditCard className="w-5 h-5 text-[#064e3b]" />
+                      <span>Event Payment Gateway Setup</span>
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Switch between automated Razorpay Checkout and Normal GPay (Transaction ID entry).
+                    </p>
+                  </div>
+                  <Link
+                    href="/checkin"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#064e3b] text-xs font-bold hover:bg-emerald-100 self-start sm:self-auto"
+                  >
+                    <QrCode className="w-4 h-4" />
+                    <span>Open QR Check-In Scanner</span>
+                  </Link>
+                </div>
+
+                <form onSubmit={handleSaveEventSettings} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setEventSettings({ ...eventSettings, paymentMode: "razorpay" })}
+                      className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                        eventSettings.paymentMode === "razorpay"
+                          ? "bg-emerald-50/70 border-[#064e3b]"
+                          : "bg-slate-50 border-slate-200"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 font-black text-sm text-slate-900">
+                        <CreditCard className="w-4 h-4 text-[#064e3b]" />
+                        <span>Razorpay Checkout (Automatic)</span>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-1">
+                        UPI, cards &amp; net banking with instant signature verification.
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setEventSettings({ ...eventSettings, paymentMode: "gpay" })}
+                      className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                        eventSettings.paymentMode === "gpay"
+                          ? "bg-emerald-50/70 border-[#064e3b]"
+                          : "bg-slate-50 border-slate-200"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 font-black text-sm text-slate-900">
+                        <Smartphone className="w-4 h-4 text-[#064e3b]" />
+                        <span>Normal GPay (Transaction ID)</span>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-1">
+                        Delegates pay via GPay/UPI, enter Transaction ID &amp; receive ticket immediately.
+                      </p>
+                    </button>
+                  </div>
+
+                  {eventSettings.paymentMode === "gpay" && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#f5f5f7] border border-slate-200">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          GPay / UPI ID *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={eventSettings.gpayUpiId}
+                          onChange={(e) =>
+                            setEventSettings({ ...eventSettings, gpayUpiId: e.target.value })
+                          }
+                          className="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-mono focus:outline-none focus:border-[#064e3b]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Account Display Name *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={eventSettings.gpayName}
+                          onChange={(e) =>
+                            setEventSettings({ ...eventSettings, gpayName: e.target.value })
+                          }
+                          className="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-[#064e3b]"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={savingSettings}
+                    className="px-6 py-2.5 rounded-2xl bg-[#064e3b] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#043d2e] shadow-xs disabled:opacity-60 cursor-pointer"
+                  >
+                    {savingSettings ? "Saving..." : "Save Payment Setup"}
+                  </button>
+                </form>
+              </div>
+
+              {/* Event Registrations List + Excel Export */}
+              <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      Event Registrations ({eventRegistrations.length})
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Paid: {eventRegistrations.filter((r) => r.paymentStatus === "paid").length} • Checked In:{" "}
+                      {eventRegistrations.filter((r) => r.checkedIn).length}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleExportEventExcel}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold uppercase tracking-wider shadow-xs self-start sm:self-auto cursor-pointer"
+                  >
+                    <FileSpreadsheet className="w-4 h-4" />
+                    <span>Export to Excel</span>
+                  </button>
+                </div>
+
+                {eventRegistrations.length === 0 ? (
+                  <div className="p-10 rounded-3xl bg-white border border-slate-200 text-center text-sm text-slate-500">
+                    No event registrations yet.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-3">
+                    {eventRegistrations.map((reg) => (
+                      <div
+                        key={reg.id}
+                        className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                      >
+                        <div className="space-y-1.5 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-black font-mono text-[#064e3b] bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
+                              {reg.ticketId}
+                            </span>
+                            <span
+                              className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
+                                reg.paymentStatus === "paid"
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : "bg-amber-100 text-amber-800"
+                              }`}
+                            >
+                              {reg.paymentStatus} • ₹{reg.amount} ({reg.paymentMethod})
+                            </span>
+                            {reg.checkedIn && (
+                              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">
+                                Checked In
+                              </span>
+                            )}
+                          </div>
+                          <h4 className="text-sm sm:text-base font-bold text-slate-900 break-words">
+                            {reg.fullName} —{" "}
+                            <span className="text-slate-600 font-medium">
+                              {reg.passType === "student" ? "Student" : "Professional"} ({reg.days}d •{" "}
+                              {reg.selectedDate})
+                            </span>
+                          </h4>
+                          <div className="text-xs text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
+                            <span>{reg.mobile}</span>
+                            <span className="break-all">{reg.email}</span>
+                            <span>{reg.institutionOrOccupation}</span>
+                            {reg.course && <span>Course: {reg.course}</span>}
+                            <span>
+                              Accommodation: {reg.accommodationRequired ? `Yes (${reg.gender})` : `No (${reg.gender})`}
+                            </span>
+                            {(reg.razorpayPaymentId || reg.gpayTransactionId) && (
+                              <span className="font-mono text-slate-700">
+                                Txn: {reg.razorpayPaymentId || reg.gpayTransactionId}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          {reg.studentIdImage && (
+                            <button
+                              type="button"
+                              onClick={() => setPreviewStudentId(reg.studentIdImage || null)}
+                              className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"
+                            >
+                              View Student ID
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 6: QUIZ REGISTRATION */}
+          {activeTab === "quiz_registrations" && (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+                    Quiz Registrations ({quizRegistrations.length})
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Paid Participants:{" "}
+                    {quizRegistrations.filter((q) => q.paymentStatus === "paid").length} • Notification Opt-Ins:{" "}
+                    {quizRegistrations.filter((q) => q.notifyOptIn).length}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleExportQuizExcel}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#047857] hover:bg-[#064e3b] text-white text-xs font-bold uppercase tracking-wider shadow-xs self-start sm:self-auto cursor-pointer"
+                >
+                  <FileSpreadsheet className="w-4 h-4" />
+                  <span>Export to Excel</span>
+                </button>
+              </div>
+
+              {quizRegistrations.length === 0 ? (
+                <div className="p-10 rounded-3xl bg-white border border-slate-200 text-center text-sm text-slate-500">
+                  No quiz registrations yet.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-3">
+                  {quizRegistrations.map((q) => (
+                    <div
+                      key={q.id}
+                      className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1.5"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-black font-mono text-[#064e3b] bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
+                          {q.loginId}
+                        </span>
+                        <span
+                          className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
+                            q.paymentStatus === "paid"
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-amber-100 text-amber-800"
+                          }`}
+                        >
+                          {q.paymentStatus} • ₹{q.amount}
+                        </span>
+                        {q.notifyOptIn && (
+                          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">
+                            Alerts Enabled
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="text-sm sm:text-base font-bold text-slate-900">
+                        {q.name} <span className="text-xs font-normal text-slate-500">• DOB: {q.dob}</span>
+                      </h4>
+                      <div className="text-xs text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
+                        <span>{q.college}</span>
+                        <span>{q.whatsapp}</span>
+                        <span className="break-all">{q.email}</span>
+                        <span>{q.place}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </main>
       </div>
 
@@ -1677,6 +2064,37 @@ export default function AdminPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* STUDENT ID PREVIEW MODAL */}
+      {previewStudentId && (
+        <div
+          onClick={() => setPreviewStudentId(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl p-4 sm:p-6 max-w-lg w-full space-y-4 shadow-2xl"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black uppercase tracking-wider text-slate-900">
+                Uploaded Student ID Card
+              </h3>
+              <button
+                type="button"
+                onClick={() => setPreviewStudentId(null)}
+                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <img
+              src={previewStudentId}
+              alt="Student ID Card"
+              className="w-full max-h-[70vh] object-contain rounded-2xl border border-slate-200"
+            />
           </div>
         </div>
       )}
